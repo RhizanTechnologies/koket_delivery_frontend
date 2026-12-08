@@ -261,9 +261,12 @@ export default function OrderCard({
             {/* Download Payment Proof */}
             {order.receiptUrl || order.payment_proof_url ? (
               <a
-                href={`${IMAGE_BASE_URL}${
-                  order.receiptUrl || order.payment_proof_url
-                }`}
+                href={(() => {
+                  const raw = order.receiptUrl || order.payment_proof_url || "";
+                  return /^https?:\/\//i.test(raw)
+                    ? raw
+                    : `${IMAGE_BASE_URL}${raw}`;
+                })()}
                 download={`payment-proof-${orderId.slice(-8)}`}
                 target="_blank"
                 rel="noopener noreferrer"

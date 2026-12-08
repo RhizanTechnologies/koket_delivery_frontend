@@ -15,6 +15,12 @@ const ASSET_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/v1\/?$/, "") ??
   "http://localhost:5001";
 
+const resolveImageUrl = (path?: string) => {
+  if (!path) return "/assets/placeholder-product.jpg";
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${ASSET_BASE_URL}${path}`;
+};
+
 const PAGE_SIZE = 12;
 
 function ProductsPage() {
@@ -254,11 +260,7 @@ function ProductsPage() {
                 return (
                   <ProductCard
                     key={product._id}
-                    image={
-                      product.image_url
-                        ? `${ASSET_BASE_URL}${product.image_url}`
-                        : "/assets/placeholder-product.jpg"
-                    }
+                    image={resolveImageUrl(product.image_url)}
                     name={product.name}
                     description={product.description ?? ""}
                     price={displayPrice}

@@ -16,6 +16,12 @@ const ASSET_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/api\/v1\/?$/, "") ??
   "http://localhost:5001";
 
+const resolveImageUrl = (path?: string) => {
+  if (!path) return "/assets/placeholder-product.jpg";
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${ASSET_BASE_URL}${path}`;
+};
+
 function FeaturedSection() {
   const [products, setProducts] = useState<ProductSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -143,11 +149,11 @@ function FeaturedSection() {
                 if (product.images && product.images.length > 0) {
                   // Use images array if available
                   productImages.push(
-                    ...product.images.map((img) => `${ASSET_BASE_URL}${img}`)
+                    ...product.images.map((img) => resolveImageUrl(img))
                   );
                 } else if (product.image_url) {
                   // Fallback to single image_url
-                  productImages.push(`${ASSET_BASE_URL}${product.image_url}`);
+                  productImages.push(resolveImageUrl(product.image_url));
                 } else {
                   // Fallback to placeholder
                   productImages.push("/assets/placeholder-product.jpg");
