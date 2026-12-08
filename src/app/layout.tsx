@@ -26,8 +26,14 @@ const kaushanScript = Kaushan_Script({
   subsets: ["latin"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://koket-bakery.com");
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://koket-bakery.com'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Koket Bakery & Pastry - Handcrafted Cakes & Desserts in Ethiopia',
     template: '%s | Koket Bakery & Pastry'
@@ -45,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://koket-bakery.com',
+    url: siteUrl,
     title: 'Koket Bakery & Pastry - Handcrafted Cakes & Desserts',
     description: 'Order handcrafted cakes, pastries, and desserts made with the finest ingredients. Custom cakes for every celebration.',
     siteName: 'Koket Bakery & Pastry',

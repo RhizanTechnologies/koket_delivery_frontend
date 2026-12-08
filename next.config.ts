@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  ...(process.env.VERCEL ? {} : { output: "standalone" as const }),
   // Set the root for output file tracing to this directory
   outputFileTracingRoot: path.join(__dirname),
   images: {
@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "backend.koket-bakery.com",
+        port: "",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
+        hostname: "*.vercel.app",
         port: "",
         pathname: "/uploads/**",
       },
